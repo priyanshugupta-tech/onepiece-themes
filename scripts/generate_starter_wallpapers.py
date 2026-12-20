@@ -6,7 +6,7 @@ from pathlib import Path
 WALLPAPERS_DIR = Path(__file__).resolve().parent.parent / "wallpapers"
 
 WALLPAPERS = {
-    "gear5": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+    "luffy": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <defs>
     <radialGradient id="g5bg" cx="50%" cy="45%" r="65%">
       <stop offset="0%" stop-color="#2D234A"/>
@@ -46,7 +46,7 @@ WALLPAPERS = {
   <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="12" fill="#FECACA" fill-opacity="0.85">GEAR 4 — ARMAMENT HAKI</text>
 </svg>
 """,
-    "king-of-hell": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+    "zoro": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <defs>
     <radialGradient id="kbg" cx="50%" cy="48%" r="65%">
       <stop offset="0%" stop-color="#0F2E22"/>
@@ -63,7 +63,7 @@ WALLPAPERS = {
   <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="12" fill="#DCFCE7" fill-opacity="0.85">ZORO — KING OF HELL</text>
 </svg>
 """,
-    "galaxy-impact": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+    "garp": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <defs>
     <radialGradient id="gibg" cx="50%" cy="48%" r="65%">
       <stop offset="0%" stop-color="#31104F"/>
@@ -81,7 +81,7 @@ WALLPAPERS = {
   <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="12" fill="#EDE9FE" fill-opacity="0.85">GARP — GALAXY IMPACT</text>
 </svg>
 """,
-    "divine-departure": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+    "roger": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <defs>
     <linearGradient id="ddbg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#29080E"/>
@@ -95,7 +95,7 @@ WALLPAPERS = {
   <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="10" fill="#FEE2E2" fill-opacity="0.85">SHANKS &amp; ROGER — DIVINE DEPARTURE</text>
 </svg>
 """,
-    "thunder-tempo": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+    "nami": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <defs>
     <radialGradient id="ttbg" cx="50%" cy="42%" r="65%">
       <stop offset="0%" stop-color="#163254"/>

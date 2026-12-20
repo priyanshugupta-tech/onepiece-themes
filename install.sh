@@ -27,5 +27,5 @@ fi
 echo ""
 echo "Done! Try running:"
 echo "  ~/.local/bin/onepiece-theme list"
-echo "  ~/.local/bin/onepiece-theme apply gear5"
+echo "  ~/.local/bin/onepiece-theme apply luffy"
 echo "  source ~/.bashrc && onepiece-fetch"

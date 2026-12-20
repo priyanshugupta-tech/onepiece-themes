@@ -1,13 +1,13 @@
 {
-  "id": "galaxy-impact",
-  "name": "Garp — Galaxy Impact",
+  "id": "garp",
+  "name": "Garp Theme",
   "character": "Monkey D. Garp",
   "move": "Galaxy Impact",
   "quote": "GALAXY IMPACT!!",
   "gtk_theme": "Yaru-purple-dark",
   "icon_theme": "Yaru-purple",
   "color_scheme": "prefer-dark",
-  "wallpaper_stem": "galaxy-impact",
+  "wallpaper_stem": "garp",
   "prompt_symbol": "✦",
   "prompt_ansi": "38;5;207",
   "terminal": {

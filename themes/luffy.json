@@ -1,13 +1,13 @@
 {
-  "id": "gear5",
-  "name": "Luffy — Gear 5 (Sun God Nika)",
+  "id": "luffy",
+  "name": "Luffy Theme",
   "character": "Monkey D. Luffy",
   "move": "Gear 5 / Drums of Liberation",
   "quote": "This is my peak!!",
   "gtk_theme": "Yaru-purple-dark",
   "icon_theme": "Yaru-purple",
   "color_scheme": "prefer-dark",
-  "wallpaper_stem": "gear5",
+  "wallpaper_stem": "luffy",
   "prompt_symbol": "☀",
   "prompt_ansi": "38;5;221",
   "terminal": {

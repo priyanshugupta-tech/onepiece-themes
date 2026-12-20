@@ -1,13 +1,13 @@
 {
-  "id": "divine-departure",
-  "name": "Shanks & Roger — Divine Departure (Kamusari)",
+  "id": "roger",
+  "name": "Roger Theme",
   "character": "Shanks & Gol D. Roger",
   "move": "Divine Departure (Kamusari)",
   "quote": "Kamusari!",
   "gtk_theme": "Yaru-red-dark",
   "icon_theme": "Yaru-red",
   "color_scheme": "prefer-dark",
-  "wallpaper_stem": "divine-departure",
+  "wallpaper_stem": "roger",
   "prompt_symbol": "⚡",
   "prompt_ansi": "38;5;203",
   "terminal": {

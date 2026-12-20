@@ -4,12 +4,12 @@ A modular theme-switching repository for **Ubuntu 24.04 (GNOME / Wayland)** feat
 
 | Theme ID | Character & Technique | GTK Accent | Terminal Vibe |
 | :--- | :--- | :--- | :--- |
-| `gear5` | **Luffy** — Gear 5 (Sun God Nika) | `Yaru-purple-dark` | Cosmic indigo, dawn gold & lavender |
-| `gear4` | **Luffy** — Gear 4 (Armament Haki) | `Yaru-red-dark` | Obsidian black, crimson & steam gray |
-| `king-of-hell` | **Zoro** — King of Hell (Enma) | `Yaru-viridian-dark` | Abyssal green-black, emerald & violet |
-| `galaxy-impact` | **Garp** — Galaxy Impact | `Yaru-purple-dark` | Deep space navy, shockwave magenta & gold |
-| `divine-departure` | **Shanks & Roger** — Divine Departure (*Kamusari*) | `Yaru-red-dark` | Imperial crimson, Conqueror's scarlet & gold |
-| `thunder-tempo` | **Nami & Zeus** — Thunder Tempo | `Yaru-blue-dark` | Stormy slate, lightning cyan & Zeus yellow |
+| `luffy` | **Luffy Theme** (Sun God Nika) | `Yaru-purple-dark` | Cosmic indigo, dawn gold & lavender |
+| `gear4` | **Gear 4 Theme** (Armament Haki) | `Yaru-red-dark` | Obsidian black, crimson & steam gray |
+| `zoro` | **Zoro Theme** (King of Hell / Enma) | `Yaru-viridian-dark` | Abyssal green-black, emerald & violet |
+| `garp` | **Garp Theme** (Galaxy Impact) | `Yaru-purple-dark` | Deep space navy, shockwave magenta & gold |
+| `roger` | **Roger Theme** (Divine Departure / *Kamusari*) | `Yaru-red-dark` | Imperial crimson, Conqueror's scarlet & gold |
+| `nami` | **Nami Theme** (Zeus / Thunder Tempo) | `Yaru-blue-dark` | Stormy slate, lightning cyan & Zeus yellow |
 
 ---
 
@@ -21,8 +21,8 @@ A modular theme-switching repository for **Ubuntu 24.04 (GNOME / Wayland)** feat
    - GTK & Icon theme (`org.gnome.desktop.interface`)
    - Default GNOME Terminal profile colors (`org.gnome.Terminal.Legacy.Profile`)
    - Active shell state (`~/.config/onepiece-theme/current.sh`)
-3. **Shell Prompt & Fetch (`shell/onepiece-prompt.sh`)** — Adds a themed Bash prompt badge (`[☀ gear5]`) and `onepiece-fetch` ASCII Straw Hat banner.
-4. **Wallpapers (`wallpapers/`)** — Ships with crisp 1920×1080 SVG starter wallpapers. Drop your own `.jpg`, `.png`, or `.webp` with the same stem (e.g. `wallpapers/gear5.jpg`) and `onepiece-theme` will automatically prioritize it over the `.svg`.
+3. **Shell Prompt & Fetch (`shell/onepiece-prompt.sh`)** — Adds a themed Bash prompt badge (`[☀ luffy]`), auto-prints your character terminal art (`shell/banners/<theme>.ans`) on shell startup, and provides `onepiece-fetch`.
+4. **Wallpapers (`wallpapers/`)** — Ships with crisp 1920×1080 SVG starter wallpapers. Drop your own `.jpg`, `.png`, or `.webp` with the same stem (e.g. `wallpapers/luffy.jpg`) and `onepiece-theme` will automatically prioritize it over the `.svg`.
 
 ---
 
@@ -41,9 +41,9 @@ Then try:
 onepiece-theme list
 
 # Apply a specific theme
-onepiece-theme apply gear5
-onepiece-theme apply king-of-hell
-onepiece-theme apply divine-departure
+onepiece-theme apply luffy
+onepiece-theme apply zoro
+onepiece-theme apply roger
 
 # Cycle to the next theme or pick randomly
 onepiece-theme next

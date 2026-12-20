@@ -18,12 +18,12 @@ CURRENT_SH = STATE_DIR / "current.sh"
 SLIDESHOW_XML = Path.home() / ".local" / "share" / "backgrounds" / "onepiece-slideshow.xml"
 
 THEME_ORDER = [
-    "gear5",
+    "luffy",
     "gear4",
-    "king-of-hell",
-    "galaxy-impact",
-    "divine-departure",
-    "thunder-tempo",
+    "zoro",
+    "garp",
+    "roger",
+    "nami",
 ]
 
 WALLPAPER_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".svg")
@@ -114,6 +114,7 @@ def write_state(theme: dict, wallpaper: Path | None) -> None:
     CURRENT_JSON.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
     sh_lines = [
+        f'export ONEPIECE_REPO_ROOT="{REPO_ROOT}"',
         f'export ONEPIECE_THEME_ID="{theme["id"]}"',
         f'export ONEPIECE_THEME_NAME="{theme["name"]}"',
         f'export ONEPIECE_THEME_SYMBOL="{theme["prompt_symbol"]}"',
@@ -184,7 +185,7 @@ def cmd_cycle(themes: dict[str, dict], pick_random: bool = False, dry_run: bool 
 def cmd_status() -> int:
     """Print the currently active theme."""
     if not CURRENT_JSON.is_file():
-        print("No One Piece theme applied yet. Run: onepiece-theme apply gear5")
+        print("No One Piece theme applied yet. Run: onepiece-theme apply luffy")
         return 0
     state = json.loads(CURRENT_JSON.read_text(encoding="utf-8"))
     print(f"Active Theme: {state['name']} ({state['id']})")
@@ -250,7 +251,7 @@ def main() -> int:
 
     sub.add_parser("list", help="List available One Piece themes")
     p_apply = sub.add_parser("apply", help="Apply a theme by ID")
-    p_apply.add_argument("theme_id", help="Theme ID (e.g. gear5, king-of-hell)")
+    p_apply.add_argument("theme_id", help="Theme ID (e.g. luffy, zoro, garp, roger, nami)")
     sub.add_parser("next", help="Cycle to the next One Piece theme")
     sub.add_parser("random", help="Apply a random One Piece theme")
     sub.add_parser("status", help="Show the currently active theme")

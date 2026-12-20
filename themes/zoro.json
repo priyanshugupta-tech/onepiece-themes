@@ -1,13 +1,13 @@
 {
-  "id": "king-of-hell",
-  "name": "Zoro — King of Hell (Enma)",
+  "id": "zoro",
+  "name": "Zoro Theme",
   "character": "Roronoa Zoro",
   "move": "King of Hell Three-Sword Style",
   "quote": "I'll become the King of Hell!",
   "gtk_theme": "Yaru-viridian-dark",
   "icon_theme": "Yaru-viridian",
   "color_scheme": "prefer-dark",
-  "wallpaper_stem": "king-of-hell",
+  "wallpaper_stem": "zoro",
   "prompt_symbol": "⚔",
   "prompt_ansi": "38;5;46",
   "terminal": {
