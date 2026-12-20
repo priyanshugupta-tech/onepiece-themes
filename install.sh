@@ -8,6 +8,7 @@ SOURCE_LINE="source \"$REPO_DIR/shell/onepiece-prompt.sh\""
 
 chmod +x "$REPO_DIR/bin/onepiece-theme"
 chmod +x "$REPO_DIR/scripts/generate_starter_wallpapers.py"
+chmod +x "$REPO_DIR/scripts/start-conky.sh"
 
 mkdir -p "$LOCAL_BIN"
 ln -sf "$REPO_DIR/bin/onepiece-theme" "$LOCAL_BIN/onepiece-theme"
@@ -15,7 +16,19 @@ echo "Linked $LOCAL_BIN/onepiece-theme -> $REPO_DIR/bin/onepiece-theme"
 
 if ! grep -Fq "$REPO_DIR/shell/onepiece-prompt.sh" "$BASHRC" 2>/dev/null; then
     {
-        echo ""
+        AUTOSTART_DIR="$HOME/.config/autostart"
+mkdir -p "$AUTOSTART_DIR"
+cat > "$AUTOSTART_DIR/onepiece-conky.desktop" << EOF
+[Desktop Entry]
+Type=Application
+Name=One Piece Desktop Widgets
+Exec=$REPO_DIR/scripts/start-conky.sh
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+EOF
+echo "Configured desktop widget autostart in $AUTOSTART_DIR/onepiece-conky.desktop"
         echo "# One Piece Desktop Theme Prompt & Fetch"
         echo "$SOURCE_LINE"
     } >> "$BASHRC"
@@ -35,7 +48,19 @@ if ! grep -Fq "$REPO_DIR/shell/kitty-onepiece.conf" "$KITTY_CONF" 2>/dev/null; t
     echo "Configured Kitty in $KITTY_CONF"
 fi
 
-echo ""
+AUTOSTART_DIR="$HOME/.config/autostart"
+mkdir -p "$AUTOSTART_DIR"
+cat > "$AUTOSTART_DIR/onepiece-conky.desktop" << EOF
+[Desktop Entry]
+Type=Application
+Name=One Piece Desktop Widgets
+Exec=$REPO_DIR/scripts/start-conky.sh
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+EOF
+echo "Configured desktop widget autostart in $AUTOSTART_DIR/onepiece-conky.desktop"
 echo "Done! Try running:"
 echo "  ~/.local/bin/onepiece-theme list"
 echo "  ~/.local/bin/onepiece-theme apply luffy"

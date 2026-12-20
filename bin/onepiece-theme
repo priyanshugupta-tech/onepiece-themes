@@ -12,10 +12,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 THEMES_DIR = REPO_ROOT / "themes"
 WALLPAPERS_DIR = REPO_ROOT / "wallpapers"
+CONKY_TPL_DIR = REPO_ROOT / "conky"
 STATE_DIR = Path.home() / ".config" / "onepiece-theme"
 CURRENT_JSON = STATE_DIR / "current.json"
 CURRENT_SH = STATE_DIR / "current.sh"
 KITTY_COLORS = Path.home() / ".config" / "kitty" / "onepiece-colors.conf"
+CONKY_OUT_DIR = Path.home() / ".config" / "conky" / "onepiece"
 SLIDESHOW_XML = Path.home() / ".local" / "share" / "backgrounds" / "onepiece-slideshow.xml"
 
 THEME_ORDER = [
@@ -74,7 +76,40 @@ def apply_gnome_desktop(theme: dict, dry_run: bool = False) -> Path | None:
         gsettings_set("org.gnome.desktop.background", "picture-uri-dark", uri)
         gsettings_set("org.gnome.desktop.background", "picture-options", "zoom")
 
+    # Configure sleek bottom panel/dock
+    gsettings_set("org.gnome.shell.extensions.dash-to-dock", "dock-position", "BOTTOM")
+    gsettings_set("org.gnome.shell.extensions.dash-to-dock", "extend-height", "true")
+    gsettings_set("org.gnome.shell.extensions.dash-to-dock", "transparency-mode", "FIXED")
+    gsettings_set("org.gnome.shell.extensions.dash-to-dock", "background-opacity", "0.72")
+    gsettings_set("org.gnome.shell.extensions.dash-to-dock", "dash-max-icon-size", "32")
+
     return wallpaper
+
+
+def apply_conky_widgets(theme: dict, dry_run: bool = False) -> bool:
+    """Render Conky widget configs with the active theme's accent and restart Conky."""
+    if not CONKY_TPL_DIR.is_dir():
+        return False
+    if dry_run:
+        return True
+
+    accent = theme["terminal"]["cursor"].lstrip("#")
+    CONKY_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for tpl_path in CONKY_TPL_DIR.glob("*.conf.tpl"):
+        out_name = tpl_path.name.removesuffix(".tpl")
+        text = tpl_path.read_text(encoding="utf-8")
+        text = (
+            text.replace("__ACCENT__", accent)
+            .replace("__THEME_NAME__", theme["name"])
+            .replace("__THEME_SYMBOL__", theme["prompt_symbol"])
+            .replace("__THEME_QUOTE__", theme["quote"])
+        )
+        (CONKY_OUT_DIR / out_name).write_text(text, encoding="utf-8")
+
+    start_script = REPO_ROOT / "scripts" / "start-conky.sh"
+    if start_script.is_file():
+        run_cmd(["bash", str(start_script)])
+    return True
 
 
 def apply_gnome_terminal(theme: dict, dry_run: bool = False) -> bool:
@@ -175,6 +210,7 @@ def cmd_apply(themes: dict[str, dict], theme_id: str, dry_run: bool = False) -> 
     wallpaper = apply_gnome_desktop(theme, dry_run=dry_run)
     term_ok = apply_gnome_terminal(theme, dry_run=dry_run)
     apply_kitty_colors(theme, dry_run=dry_run)
+    apply_conky_widgets(theme, dry_run=dry_run)
     if not dry_run:
         write_state(theme, wallpaper)
 
