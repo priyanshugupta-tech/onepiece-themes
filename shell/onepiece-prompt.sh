@@ -2,6 +2,10 @@
 # Source this file in ~/.bashrc:
 #   source "/home/priyanshu/.gemini/antigravity/scratch/one-piece-desktop/shell/onepiece-prompt.sh"
 
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
 _onepiece_git_branch() {
     local branch
     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
@@ -37,7 +41,7 @@ onepiece-fetch() {
     fi
     local ansi="${ONEPIECE_THEME_ANSI:-38;5;221}"
     local name="${ONEPIECE_THEME_NAME:-Straw Hat Crew}"
-    local quote="${ONEPIECE_THEME_QUOTE:-I'm gonna be King of the Pirates!}"
+    local quote="${ONEPIECE_THEME_QUOTE:-I am gonna be King of the Pirates!}"
     local os_name kernel shell_name
     os_name=$(grep PRETTY_NAME /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '"')
     kernel=$(uname -r)
