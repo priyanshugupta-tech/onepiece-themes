@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Convert an image into 24-bit TrueColor ASCII character art and compose a side-by-side terminal banner."""
+"""Convert an image into vivid 24-bit TrueColor dense ASCII character art."""
 
 import argparse
 import math
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageEnhance
 
-ASCII_RAMP = " .:-=+*#%@"
+# All characters are visually dense so bright areas (hat, face, arm) stay vivid
+DENSE_RAMP = "@#WMB8&%$0QOKXHZUVYJLCTI*=+"
 
 
 def color_dist(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> float:
@@ -14,19 +15,19 @@ def color_dist(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> float:
 
 
 def boost_color(r: int, g: int, b: int) -> tuple[int, int, int]:
-    """Slightly boost dark colors so outlines/hair remain visible on dark terminals."""
+    """Ensure dark outlines/hair remain clearly visible on dark terminal backgrounds."""
     lum = 0.299 * r + 0.587 * g + 0.114 * b
-    if lum < 35:
-        return (min(255, r + 40), min(255, g + 40), min(255, b + 48))
+    if lum < 45:
+        return (min(255, r + 55), min(255, g + 55), min(255, b + 65))
     return (r, g, b)
 
 
 def image_to_ascii_lines(
     image_path: Path,
-    width: int = 52,
+    width: int = 56,
     crop_top: float = 0.50,
     transparent_bg: bool = True,
-    bg_threshold: float = 38.0,
+    bg_threshold: float = 56.0,
 ) -> list[str]:
     im = Image.open(image_path).convert("RGB")
     bg_ref = im.getpixel((5, 5))
@@ -36,7 +37,10 @@ def image_to_ascii_lines(
         im = im.crop((0, int(h * crop_top), w, h))
         w, h = im.size
 
-    # Terminal characters are roughly twice as tall as they are wide (aspect ~0.48)
+    # Boost saturation & contrast slightly so colors pop in terminal characters
+    im = ImageEnhance.Color(im).enhance(1.35)
+    im = ImageEnhance.Contrast(im).enhance(1.18)
+
     new_h = max(4, int((h / w) * width * 0.48))
     im = im.resize((width, new_h), Image.Resampling.LANCZOS)
     pixels = im.load()
@@ -50,9 +54,8 @@ def image_to_ascii_lines(
                 row.append(" ")
                 continue
             lum = 0.299 * r + 0.587 * g + 0.114 * b
-            # Map luminance to dense-to-light ramp (keep outlines dense with '#')
-            idx = int((1.0 - lum / 255.0) * (len(ASCII_RAMP) - 1))
-            ch = ASCII_RAMP[max(1, min(len(ASCII_RAMP) - 1, idx))]
+            idx = int((1.0 - lum / 255.0) * (len(DENSE_RAMP) - 1))
+            ch = DENSE_RAMP[max(0, min(len(DENSE_RAMP) - 1, idx))]
             br, bg, bb = boost_color(r, g, b)
             row.append(f"\x1b[38;2;{br};{bg};{bb}m{ch}")
         row.append("\x1b[0m")
@@ -61,10 +64,10 @@ def image_to_ascii_lines(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Convert an image to TrueColor ASCII art.")
+    parser = argparse.ArgumentParser(description="Convert an image to vivid TrueColor ASCII art.")
     parser.add_argument("image", type=Path, help="Input image path")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output .ans file path")
-    parser.add_argument("-w", "--width", type=int, default=52, help="Character width (default: 52)")
+    parser.add_argument("-w", "--width", type=int, default=56, help="Character width (default: 56)")
     parser.add_argument("--crop-top", type=float, default=0.50, help="Fraction of top to crop")
     args = parser.parse_args()
 
