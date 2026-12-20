@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
-"""Convert an image into 24-bit TrueColor ANSI half-block art for the terminal."""
+"""Convert an image into 24-bit TrueColor ASCII character art and compose a side-by-side terminal banner."""
 
 import argparse
 import math
 from pathlib import Path
 from PIL import Image
 
+ASCII_RAMP = " .:-=+*#%@"
+
 
 def color_dist(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> float:
     return math.sqrt(sum((a - b) ** 2 for a, b in zip(c1, c2)))
 
 
-def image_to_ansi(
+def boost_color(r: int, g: int, b: int) -> tuple[int, int, int]:
+    """Slightly boost dark colors so outlines/hair remain visible on dark terminals."""
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    if lum < 35:
+        return (min(255, r + 40), min(255, g + 40), min(255, b + 48))
+    return (r, g, b)
+
+
+def image_to_ascii_lines(
     image_path: Path,
-    width: int = 48,
-    crop_top: float = 0.0,
-    transparent_bg: bool = False,
-    bg_threshold: float = 34.0,
-) -> str:
+    width: int = 52,
+    crop_top: float = 0.50,
+    transparent_bg: bool = True,
+    bg_threshold: float = 38.0,
+) -> list[str]:
     im = Image.open(image_path).convert("RGB")
     bg_ref = im.getpixel((5, 5))
 
@@ -26,56 +36,42 @@ def image_to_ansi(
         im = im.crop((0, int(h * crop_top), w, h))
         w, h = im.size
 
-    new_h = max(2, int((h / w) * width))
-    if new_h % 2 != 0:
-        new_h += 1
-
+    # Terminal characters are roughly twice as tall as they are wide (aspect ~0.48)
+    new_h = max(4, int((h / w) * width * 0.48))
     im = im.resize((width, new_h), Image.Resampling.LANCZOS)
     pixels = im.load()
 
     lines: list[str] = []
-    for y in range(0, new_h, 2):
+    for y in range(new_h):
         row: list[str] = []
         for x in range(width):
-            top = pixels[x, y]
-            bot = pixels[x, y + 1]
-            top_bg = transparent_bg and color_dist(top, bg_ref) < bg_threshold
-            bot_bg = transparent_bg and color_dist(bot, bg_ref) < bg_threshold
-
-            if top_bg and bot_bg:
-                row.append("\x1b[0m ")
-            elif top_bg:
-                row.append(f"\x1b[49;38;2;{bot[0]};{bot[1]};{bot[2]}m▄")
-            elif bot_bg:
-                row.append(f"\x1b[49;38;2;{top[0]};{top[1]};{top[2]}m▀")
-            else:
-                row.append(
-                    f"\x1b[38;2;{top[0]};{top[1]};{top[2]}m"
-                    f"\x1b[48;2;{bot[0]};{bot[1]};{bot[2]}m▀"
-                )
+            r, g, b = pixels[x, y]
+            if transparent_bg and color_dist((r, g, b), bg_ref) < bg_threshold:
+                row.append(" ")
+                continue
+            lum = 0.299 * r + 0.587 * g + 0.114 * b
+            # Map luminance to dense-to-light ramp (keep outlines dense with '#')
+            idx = int((1.0 - lum / 255.0) * (len(ASCII_RAMP) - 1))
+            ch = ASCII_RAMP[max(1, min(len(ASCII_RAMP) - 1, idx))]
+            br, bg, bb = boost_color(r, g, b)
+            row.append(f"\x1b[38;2;{br};{bg};{bb}m{ch}")
         row.append("\x1b[0m")
         lines.append("".join(row))
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Convert an image to TrueColor ANSI terminal art.")
+    parser = argparse.ArgumentParser(description="Convert an image to TrueColor ASCII art.")
     parser.add_argument("image", type=Path, help="Input image path")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output .ans file path")
-    parser.add_argument("-w", "--width", type=int, default=48, help="Terminal character width (default: 48)")
-    parser.add_argument("--crop-top", type=float, default=0.0, help="Fraction of top to crop (0.0-0.9)")
-    parser.add_argument("--transparent-bg", action="store_true", help="Make corner background color transparent")
+    parser.add_argument("-w", "--width", type=int, default=52, help="Character width (default: 52)")
+    parser.add_argument("--crop-top", type=float, default=0.50, help="Fraction of top to crop")
     args = parser.parse_args()
 
-    ansi = image_to_ansi(
-        args.image,
-        width=args.width,
-        crop_top=args.crop_top,
-        transparent_bg=args.transparent_bg,
-    )
+    art_lines = image_to_ascii_lines(args.image, width=args.width, crop_top=args.crop_top)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(ansi, encoding="utf-8")
-    print(f"Generated {args.output} ({args.width} cols)")
+    args.output.write_text("\n".join(art_lines) + "\n", encoding="utf-8")
+    print(f"Generated {args.output} ({args.width}x{len(art_lines)})")
 
 
 if __name__ == "__main__":
