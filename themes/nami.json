@@ -3,24 +3,36 @@
   "name": "Nami Theme",
   "character": "Nami & Zeus",
   "move": "Thunderbolt Tempo",
-  "bounty": "฿ 366,000,000-",
+  "bounty": "\u0e3f 366,000,000-",
   "quote": "Life is like a pencil that will surely run out, but will leave the beautiful writing of life.",
   "gtk_theme": "Yaru-dark",
   "icon_theme": "Yaru",
   "color_scheme": "prefer-dark",
   "wallpaper_stem": "nami",
-  "prompt_symbol": "🍊",
+  "prompt_symbol": "\ud83c\udf4a",
   "prompt_ansi": "38;2;249;115;22",
   "terminal": {
-    "background": "#140D07",
+    "background": "#261608",
     "foreground": "#FFF7ED",
     "cursor": "#F97316",
     "bold": "#FFFFFF",
     "palette": [
-      "#26180C", "#FB7185", "#4ADE80", "#FACC15",
-      "#38BDF8", "#F97316", "#22D3EE", "#FFEDD5",
-      "#57534E", "#FDA4AF", "#86EFAC", "#FDE047",
-      "#7DD3FC", "#FB923C", "#67E8F9", "#FFFFFF"
+      "#26180C",
+      "#FB7185",
+      "#4ADE80",
+      "#FACC15",
+      "#38BDF8",
+      "#F97316",
+      "#22D3EE",
+      "#FFEDD5",
+      "#57534E",
+      "#FDA4AF",
+      "#86EFAC",
+      "#FDE047",
+      "#7DD3FC",
+      "#FB923C",
+      "#67E8F9",
+      "#FFFFFF"
     ]
   }
 }

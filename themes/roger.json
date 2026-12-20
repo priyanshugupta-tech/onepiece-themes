@@ -3,24 +3,36 @@
   "name": "Roger Theme",
   "character": "Gol D. Roger",
   "move": "Divine Departure (Kamusari)",
-  "bounty": "฿ 5,564,800,000-",
+  "bounty": "\u0e3f 5,564,800,000-",
   "quote": "Inherited will, the destiny of the age, and the dreams of the people... these things will never cease.",
   "gtk_theme": "Yaru-red-dark",
   "icon_theme": "Yaru-red",
   "color_scheme": "prefer-dark",
   "wallpaper_stem": "roger",
-  "prompt_symbol": "👑",
+  "prompt_symbol": "\ud83d\udc51",
   "prompt_ansi": "38;2;245;158;11",
   "terminal": {
-    "background": "#14080A",
+    "background": "#260D12",
     "foreground": "#FEF2F2",
     "cursor": "#F59E0B",
     "bold": "#FFFFFF",
     "palette": [
-      "#281014", "#DC2626", "#22C55E", "#F59E0B",
-      "#60A5FA", "#E11D48", "#2DD4BF", "#FECACA",
-      "#52525B", "#EF4444", "#4ADE80", "#FBBF24",
-      "#93C5FD", "#FB7185", "#5EEAD4", "#FFFFFF"
+      "#281014",
+      "#DC2626",
+      "#22C55E",
+      "#F59E0B",
+      "#60A5FA",
+      "#E11D48",
+      "#2DD4BF",
+      "#FECACA",
+      "#52525B",
+      "#EF4444",
+      "#4ADE80",
+      "#FBBF24",
+      "#93C5FD",
+      "#FB7185",
+      "#5EEAD4",
+      "#FFFFFF"
     ]
   }
 }
