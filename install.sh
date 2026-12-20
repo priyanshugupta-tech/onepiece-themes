@@ -24,6 +24,17 @@ else
     echo "One Piece prompt already configured in $BASHRC"
 fi
 
+KITTY_CONF="$HOME/.config/kitty/kitty.conf"
+KITTY_INCLUDE="include $REPO_DIR/shell/kitty-onepiece.conf"
+mkdir -p "$HOME/.config/kitty"
+if ! grep -Fq "$REPO_DIR/shell/kitty-onepiece.conf" "$KITTY_CONF" 2>/dev/null; then
+    {
+        echo "# One Piece Kitty Theme"
+        echo "$KITTY_INCLUDE"
+    } >> "$KITTY_CONF"
+    echo "Configured Kitty in $KITTY_CONF"
+fi
+
 echo ""
 echo "Done! Try running:"
 echo "  ~/.local/bin/onepiece-theme list"

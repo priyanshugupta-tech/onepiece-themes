@@ -15,6 +15,7 @@ WALLPAPERS_DIR = REPO_ROOT / "wallpapers"
 STATE_DIR = Path.home() / ".config" / "onepiece-theme"
 CURRENT_JSON = STATE_DIR / "current.json"
 CURRENT_SH = STATE_DIR / "current.sh"
+KITTY_COLORS = Path.home() / ".config" / "kitty" / "onepiece-colors.conf"
 SLIDESHOW_XML = Path.home() / ".local" / "share" / "backgrounds" / "onepiece-slideshow.xml"
 
 THEME_ORDER = [
@@ -100,6 +101,28 @@ def apply_gnome_terminal(theme: dict, dry_run: bool = False) -> bool:
     return True
 
 
+def apply_kitty_colors(theme: dict, dry_run: bool = False) -> bool:
+    """Write Kitty color config and live-reload running Kitty windows if possible."""
+    if dry_run:
+        return True
+    term = theme["terminal"]
+    lines = [
+        f"# {theme['name']} colors for Kitty",
+        f"background {term['background']}",
+        f"foreground {term['foreground']}",
+        f"cursor {term['cursor']}",
+        f"cursor_text_color {term['background']}",
+        f"selection_background {term['cursor']}",
+        f"selection_foreground {term['background']}",
+    ]
+    for idx, color in enumerate(term["palette"]):
+        lines.append(f"color{idx} {color}")
+    KITTY_COLORS.parent.mkdir(parents=True, exist_ok=True)
+    KITTY_COLORS.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    run_cmd(["kitty", "@", "set-colors", "--all", "--configured", str(KITTY_COLORS)])
+    return True
+
+
 def write_state(theme: dict, wallpaper: Path | None) -> None:
     """Persist active theme state for shell prompt and status command."""
     STATE_DIR.mkdir(parents=True, exist_ok=True)
@@ -151,6 +174,7 @@ def cmd_apply(themes: dict[str, dict], theme_id: str, dry_run: bool = False) -> 
     theme = themes[theme_id]
     wallpaper = apply_gnome_desktop(theme, dry_run=dry_run)
     term_ok = apply_gnome_terminal(theme, dry_run=dry_run)
+    apply_kitty_colors(theme, dry_run=dry_run)
     if not dry_run:
         write_state(theme, wallpaper)
 
