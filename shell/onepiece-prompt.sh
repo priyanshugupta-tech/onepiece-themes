@@ -86,11 +86,12 @@ _onepiece_print_banner() {
         printf "\e[%dA" "$total_rows"
 
         local pos="" row=""
-        IFS=';' read -r -t 0.2 -sdR -p $'\e[6n' pos _ </dev/tty 2>/dev/null || true
+        printf '\e[6n' >/dev/tty
+        IFS=';' read -r -t 0.3 -sdR pos _ </dev/tty || true
         row="${pos#*[}"
         if [[ "$row" =~ ^[0-9]+$ ]]; then
             local top=$((row - 1))
-            kitty +kitten icat --place "46x18@2x${top}" --align left "$png_file" 2>/dev/null || true
+            kitty +kitten icat --transfer-mode=stream --place "46x18@2x${top}" --align left "$png_file" >/dev/tty 2>/dev/null || true
         fi
 
         local i
