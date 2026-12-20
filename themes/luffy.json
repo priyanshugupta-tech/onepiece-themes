@@ -2,24 +2,24 @@
   "id": "luffy",
   "name": "Luffy Theme",
   "character": "Monkey D. Luffy",
-  "move": "Gear 5 / Drums of Liberation",
+  "move": "King of the Pirates",
   "quote": "I don't want to rule anything. Being King of the Pirates is about being more free than anyone.",
-  "gtk_theme": "Yaru-purple-dark",
-  "icon_theme": "Yaru-purple",
+  "gtk_theme": "Yaru-red-dark",
+  "icon_theme": "Yaru-red",
   "color_scheme": "prefer-dark",
   "wallpaper_stem": "luffy",
-  "prompt_symbol": "☀",
-  "prompt_ansi": "38;5;221",
+  "prompt_symbol": "☠",
+  "prompt_ansi": "38;2;230;57;70",
   "terminal": {
-    "background": "#161422",
-    "foreground": "#F5F3FF",
-    "cursor": "#FBBF24",
-    "bold": "#FFFFFF",
+    "background": "#120E0D",
+    "foreground": "#F5EFE6",
+    "cursor": "#E63946",
+    "bold": "#FFF8F0",
     "palette": [
-      "#1E1B2E", "#F87171", "#4ADE80", "#FBBF24",
-      "#818CF8", "#C084FC", "#22D3EE", "#E2E8F0",
-      "#475569", "#FCA5A5", "#86EFAC", "#FDE047",
-      "#A5B4FC", "#E9D5FF", "#67E8F9", "#FFFFFF"
+      "#1E1816", "#E63946", "#52B788", "#F4A261",
+      "#457B9D", "#C85A53", "#E9C46A", "#EDE0D4",
+      "#5C504B", "#FF6B6B", "#74C69D", "#FFD166",
+      "#72A1BF", "#E07A5F", "#F2CC8F", "#FFF8F0"
     ]
   }
 }

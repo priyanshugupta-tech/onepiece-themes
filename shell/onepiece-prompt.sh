@@ -91,18 +91,9 @@ _onepiece_print_banner() {
     # Pixel-perfect 720p PNG mode when running inside Kitty
     if [[ -t 1 ]] && [[ -f "$png_file" ]] && { [[ -n "${KITTY_WINDOW_ID:-}" ]] || [[ "${TERM:-}" == "xterm-kitty" ]]; }; then
         local total_rows=22
-        printf "\n"
-        printf '\n%.0s' $(seq 1 "$total_rows")
-        printf "\e[%dA" "$total_rows"
-
-        local pos="" row=""
-        printf '\e[6n' >/dev/tty
-        IFS=';' read -r -t 0.3 -sdR pos _ </dev/tty || true
-        row="${pos#*[}"
-        if [[ "$row" =~ ^[0-9]+$ ]]; then
-            local top=$((row - 1))
-            kitty +kitten icat --transfer-mode=stream --place "46x18@2x${top}" --align left "$png_file" >/dev/tty 2>/dev/null || true
-        fi
+        printf "\e[2J\e[H"
+        kitty +kitten icat --clear >/dev/tty 2>/dev/null || true
+        kitty +kitten icat --transfer-mode=stream --place "46x18@2x1" --align left "$png_file" >/dev/tty 2>/dev/null || true
 
         local i
         for ((i = 0; i < total_rows; i++)); do
@@ -179,6 +170,11 @@ fi
 
 onepiece-fetch() {
     _onepiece_print_banner
+}
+
+clear() {
+    kitty +kitten icat --clear >/dev/tty 2>/dev/null || true
+    command clear "$@"
 }
 
 # Print character terminal art + system fetch automatically when an interactive shell initializes
