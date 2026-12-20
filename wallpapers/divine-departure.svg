@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="ddbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29080E"/>
+      <stop offset="50%" stop-color="#140608"/>
+      <stop offset="100%" stop-color="#080304"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ddbg)"/>
+  <path d="M360 660 Q960 320 1560 440" fill="none" stroke="#DC2626" stroke-width="14" stroke-opacity="0.8"/>
+  <path d="M400 680 Q960 350 1520 460" fill="none" stroke="#F59E0B" stroke-width="4" stroke-opacity="0.75"/>
+  <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="10" fill="#FEE2E2" fill-opacity="0.85">SHANKS &amp; ROGER — DIVINE DEPARTURE</text>
+</svg>

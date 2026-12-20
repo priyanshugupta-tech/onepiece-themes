@@ -1,0 +1,25 @@
+{
+  "id": "gear5",
+  "name": "Luffy — Gear 5 (Sun God Nika)",
+  "character": "Monkey D. Luffy",
+  "move": "Gear 5 / Drums of Liberation",
+  "quote": "This is my peak!!",
+  "gtk_theme": "Yaru-purple-dark",
+  "icon_theme": "Yaru-purple",
+  "color_scheme": "prefer-dark",
+  "wallpaper_stem": "gear5",
+  "prompt_symbol": "☀",
+  "prompt_ansi": "38;5;221",
+  "terminal": {
+    "background": "#161422",
+    "foreground": "#F5F3FF",
+    "cursor": "#FBBF24",
+    "bold": "#FFFFFF",
+    "palette": [
+      "#1E1B2E", "#F87171", "#4ADE80", "#FBBF24",
+      "#818CF8", "#C084FC", "#22D3EE", "#E2E8F0",
+      "#475569", "#FCA5A5", "#86EFAC", "#FDE047",
+      "#A5B4FC", "#E9D5FF", "#67E8F9", "#FFFFFF"
+    ]
+  }
+}

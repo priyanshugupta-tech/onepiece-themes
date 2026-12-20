@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""One Piece Desktop Theme Switcher for Ubuntu GNOME (Wayland/X11)."""
+
+import argparse
+import json
+import os
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+THEMES_DIR = REPO_ROOT / "themes"
+WALLPAPERS_DIR = REPO_ROOT / "wallpapers"
+STATE_DIR = Path.home() / ".config" / "onepiece-theme"
+CURRENT_JSON = STATE_DIR / "current.json"
+CURRENT_SH = STATE_DIR / "current.sh"
+SLIDESHOW_XML = Path.home() / ".local" / "share" / "backgrounds" / "onepiece-slideshow.xml"
+
+THEME_ORDER = [
+    "gear5",
+    "gear4",
+    "king-of-hell",
+    "galaxy-impact",
+    "divine-departure",
+    "thunder-tempo",
+]
+
+WALLPAPER_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".svg")
+
+
+def run_cmd(args: list[str], check: bool = False) -> subprocess.CompletedProcess:
+    """Run a subprocess quietly and return the result."""
+    return subprocess.run(args, capture_output=True, text=True, check=check)
+
+
+def load_themes() -> dict[str, dict]:
+    """Load all theme JSON definitions from themes/."""
+    themes: dict[str, dict] = {}
+    for path in sorted(THEMES_DIR.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        themes[data["id"]] = data
+    return themes
+
+
+def find_wallpaper(stem: str) -> Path | None:
+    """Find the highest-priority wallpaper file matching stem."""
+    for ext in WALLPAPER_EXTS:
+        candidate = WALLPAPERS_DIR / f"{stem}{ext}"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def gsettings_set(schema: str, key: str, value: str) -> None:
+    """Set a GNOME gsettings key if gsettings is available."""
+    run_cmd(["gsettings", "set", schema, key, value])
+
+
+def apply_gnome_desktop(theme: dict, dry_run: bool = False) -> Path | None:
+    """Apply GNOME GTK theme, icon theme, color-scheme, and wallpaper."""
+    wallpaper = find_wallpaper(theme["wallpaper_stem"])
+    if dry_run:
+        return wallpaper
+
+    gsettings_set("org.gnome.desktop.interface", "gtk-theme", theme["gtk_theme"])
+    gsettings_set("org.gnome.desktop.interface", "icon-theme", theme["icon_theme"])
+    gsettings_set("org.gnome.desktop.interface", "color-scheme", theme["color_scheme"])
+
+    if wallpaper is not None:
+        uri = wallpaper.resolve().as_uri()
+        gsettings_set("org.gnome.desktop.background", "picture-uri", uri)
+        gsettings_set("org.gnome.desktop.background", "picture-uri-dark", uri)
+        gsettings_set("org.gnome.desktop.background", "picture-options", "zoom")
+
+    return wallpaper
+
+
+def apply_gnome_terminal(theme: dict, dry_run: bool = False) -> bool:
+    """Apply colors to the default GNOME Terminal profile."""
+    res = run_cmd(["gsettings", "get", "org.gnome.Terminal.ProfilesList", "default"])
+    if res.returncode != 0 or not res.stdout.strip():
+        return False
+
+    profile_id = res.stdout.strip().strip("'")
+    schema = f"org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:{profile_id}/"
+    term = theme["terminal"]
+
+    if dry_run:
+        return True
+
+    palette_str = "[" + ", ".join(f"'{c}'" for c in term["palette"]) + "]"
+    gsettings_set(schema, "use-theme-colors", "false")
+    gsettings_set(schema, "background-color", f"'{term['background']}'")
+    gsettings_set(schema, "foreground-color", f"'{term['foreground']}'")
+    gsettings_set(schema, "cursor-colors-set", "true")
+    gsettings_set(schema, "cursor-background-color", f"'{term['cursor']}'")
+    gsettings_set(schema, "cursor-foreground-color", f"'{term['background']}'")
+    gsettings_set(schema, "palette", palette_str)
+    return True
+
+
+def write_state(theme: dict, wallpaper: Path | None) -> None:
+    """Persist active theme state for shell prompt and status command."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    state = {
+        "id": theme["id"],
+        "name": theme["name"],
+        "character": theme["character"],
+        "move": theme["move"],
+        "quote": theme["quote"],
+        "wallpaper": str(wallpaper) if wallpaper else None,
+    }
+    CURRENT_JSON.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+    sh_lines = [
+        f'export ONEPIECE_THEME_ID="{theme["id"]}"',
+        f'export ONEPIECE_THEME_NAME="{theme["name"]}"',
+        f'export ONEPIECE_THEME_SYMBOL="{theme["prompt_symbol"]}"',
+        f'export ONEPIECE_THEME_ANSI="{theme["prompt_ansi"]}"',
+        f'export ONEPIECE_THEME_QUOTE="{theme["quote"]}"',
+    ]
+    CURRENT_SH.write_text("\n".join(sh_lines) + "\n", encoding="utf-8")
+
+
+def cmd_list(themes: dict[str, dict]) -> int:
+    """List all available themes."""
+    current_id = None
+    if CURRENT_JSON.is_file():
+        current_id = json.loads(CURRENT_JSON.read_text(encoding="utf-8")).get("id")
+
+    ordered_ids = [t for t in THEME_ORDER if t in themes] + [
+        t for t in themes if t not in THEME_ORDER
+    ]
+    for tid in ordered_ids:
+        t = themes[tid]
+        marker = "*" if tid == current_id else " "
+        wp = find_wallpaper(t["wallpaper_stem"])
+        wp_note = wp.name if wp else "missing wallpaper"
+        print(f" {marker} {tid:<18} | {t['name']} ({wp_note})")
+    return 0
+
+
+def cmd_apply(themes: dict[str, dict], theme_id: str, dry_run: bool = False) -> int:
+    """Apply a specific theme by ID."""
+    if theme_id not in themes:
+        print(f"Error: Unknown theme '{theme_id}'. Available: {', '.join(themes)}", file=sys.stderr)
+        return 1
+
+    theme = themes[theme_id]
+    wallpaper = apply_gnome_desktop(theme, dry_run=dry_run)
+    term_ok = apply_gnome_terminal(theme, dry_run=dry_run)
+    if not dry_run:
+        write_state(theme, wallpaper)
+
+    prefix = "[dry-run] " if dry_run else ""
+    print(f"{prefix}Applied: {theme['name']}")
+    print(f"  Quote:     \"{theme['quote']}\"")
+    print(f"  GTK/Icons: {theme['gtk_theme']} / {theme['icon_theme']}")
+    print(f"  Wallpaper: {wallpaper if wallpaper else 'None found in wallpapers/'}")
+    print(f"  Terminal:  {'Updated GNOME Terminal' if term_ok else 'Skipped (no default profile)'}")
+    return 0
+
+
+def cmd_cycle(themes: dict[str, dict], pick_random: bool = False, dry_run: bool = False) -> int:
+    """Switch to the next or a random theme."""
+    ordered = [t for t in THEME_ORDER if t in themes]
+    current_id = None
+    if CURRENT_JSON.is_file():
+        current_id = json.loads(CURRENT_JSON.read_text(encoding="utf-8")).get("id")
+
+    if pick_random:
+        choices = [t for t in ordered if t != current_id] or ordered
+        next_id = random.choice(choices)
+    else:
+        if current_id in ordered:
+            next_id = ordered[(ordered.index(current_id) + 1) % len(ordered)]
+        else:
+            next_id = ordered[0]
+
+    return cmd_apply(themes, next_id, dry_run=dry_run)
+
+
+def cmd_status() -> int:
+    """Print the currently active theme."""
+    if not CURRENT_JSON.is_file():
+        print("No One Piece theme applied yet. Run: onepiece-theme apply gear5")
+        return 0
+    state = json.loads(CURRENT_JSON.read_text(encoding="utf-8"))
+    print(f"Active Theme: {state['name']} ({state['id']})")
+    print(f"Character:    {state['character']} — {state['move']}")
+    print(f"Quote:        \"{state['quote']}\"")
+    print(f"Wallpaper:    {state.get('wallpaper') or 'None'}")
+    return 0
+
+
+def cmd_slideshow(themes: dict[str, dict], duration: float, transition: float, dry_run: bool = False) -> int:
+    """Generate and activate a GNOME XML dynamic wallpaper slideshow."""
+    wallpapers = []
+    for tid in THEME_ORDER:
+        if tid in themes:
+            wp = find_wallpaper(themes[tid]["wallpaper_stem"])
+            if wp is not None:
+                wallpapers.append(wp.resolve())
+
+    if len(wallpapers) < 2:
+        print("Need at least 2 wallpapers in wallpapers/ to build a slideshow.", file=sys.stderr)
+        return 1
+
+    lines = [
+        "<background>",
+        "  <starttime>",
+        "    <year>2026</year><month>01</month><day>01</day>",
+        "    <hour>00</hour><minute>00</minute><second>00</second>",
+        "  </starttime>",
+    ]
+    for i, wp in enumerate(wallpapers):
+        nxt = wallpapers[(i + 1) % len(wallpapers)]
+        lines.extend([
+            "  <static>",
+            f"    <duration>{duration:.1f}</duration>",
+            f"    <file>{wp}</file>",
+            "  </static>",
+            "  <transition>",
+            f"    <duration>{transition:.1f}</duration>",
+            f"    <from>{wp}</from>",
+            f"    <to>{nxt}</to>",
+            "  </transition>",
+        ])
+    lines.append("</background>")
+
+    if not dry_run:
+        SLIDESHOW_XML.parent.mkdir(parents=True, exist_ok=True)
+        SLIDESHOW_XML.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        uri = SLIDESHOW_XML.as_uri()
+        gsettings_set("org.gnome.desktop.background", "picture-uri", uri)
+        gsettings_set("org.gnome.desktop.background", "picture-uri-dark", uri)
+
+    print(f"{'[dry-run] ' if dry_run else ''}Slideshow configured with {len(wallpapers)} wallpapers ({duration}s each): {SLIDESHOW_XML}")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        prog="onepiece-theme",
+        description="Switch Ubuntu GNOME desktop themes across iconic One Piece styles.",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Preview without modifying GNOME settings")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("list", help="List available One Piece themes")
+    p_apply = sub.add_parser("apply", help="Apply a theme by ID")
+    p_apply.add_argument("theme_id", help="Theme ID (e.g. gear5, king-of-hell)")
+    sub.add_parser("next", help="Cycle to the next One Piece theme")
+    sub.add_parser("random", help="Apply a random One Piece theme")
+    sub.add_parser("status", help="Show the currently active theme")
+
+    p_slide = sub.add_parser("slideshow", help="Enable GNOME wallpaper slideshow across all 6 themes")
+    p_slide.add_argument("--duration", type=float, default=300.0, help="Seconds per wallpaper (default: 300)")
+    p_slide.add_argument("--transition", type=float, default=3.0, help="Crossfade seconds (default: 3)")
+
+    args = parser.parse_args()
+    themes = load_themes()
+
+    if args.command == "list":
+        return cmd_list(themes)
+    if args.command == "apply":
+        return cmd_apply(themes, args.theme_id, dry_run=args.dry_run)
+    if args.command == "next":
+        return cmd_cycle(themes, pick_random=False, dry_run=args.dry_run)
+    if args.command == "random":
+        return cmd_cycle(themes, pick_random=True, dry_run=args.dry_run)
+    if args.command == "status":
+        return cmd_status()
+    if args.command == "slideshow":
+        return cmd_slideshow(themes, args.duration, args.transition, dry_run=args.dry_run)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

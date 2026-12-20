@@ -1,0 +1,25 @@
+{
+  "id": "galaxy-impact",
+  "name": "Garp — Galaxy Impact",
+  "character": "Monkey D. Garp",
+  "move": "Galaxy Impact",
+  "quote": "GALAXY IMPACT!!",
+  "gtk_theme": "Yaru-purple-dark",
+  "icon_theme": "Yaru-purple",
+  "color_scheme": "prefer-dark",
+  "wallpaper_stem": "galaxy-impact",
+  "prompt_symbol": "✦",
+  "prompt_ansi": "38;5;207",
+  "terminal": {
+    "background": "#0B0B1A",
+    "foreground": "#EDE9FE",
+    "cursor": "#E879F9",
+    "bold": "#FFFFFF",
+    "palette": [
+      "#171733", "#F43F5E", "#34D399", "#FACC15",
+      "#818CF8", "#E879F9", "#38BDF8", "#DDD6FE",
+      "#475569", "#FB7185", "#6EE7B7", "#FDE047",
+      "#A5B4FC", "#F0ABFC", "#7DD3FC", "#FFFFFF"
+    ]
+  }
+}

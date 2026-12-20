@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="gibg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#31104F"/>
+      <stop offset="50%" stop-color="#120C29"/>
+      <stop offset="100%" stop-color="#060512"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#gibg)"/>
+  <g fill="none">
+    <circle cx="960" cy="490" r="120" stroke="#FACC15" stroke-width="6" stroke-opacity="0.8"/>
+    <circle cx="960" cy="490" r="230" stroke="#E879F9" stroke-width="4" stroke-opacity="0.55"/>
+    <circle cx="960" cy="490" r="350" stroke="#818CF8" stroke-width="3" stroke-opacity="0.35"/>
+    <circle cx="960" cy="490" r="470" stroke="#E879F9" stroke-width="2" stroke-dasharray="14 20" stroke-opacity="0.28"/>
+  </g>
+  <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="12" fill="#EDE9FE" fill-opacity="0.85">GARP — GALAXY IMPACT</text>
+</svg>

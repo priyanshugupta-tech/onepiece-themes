@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="g5bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2D234A"/>
+      <stop offset="55%" stop-color="#1A152E"/>
+      <stop offset="100%" stop-color="#0D0A18"/>
+    </radialGradient>
+    <radialGradient id="g5sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#FDE047" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#C084FC" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g5bg)"/>
+  <circle cx="960" cy="480" r="420" fill="url(#g5sun)"/>
+  <g fill="none" stroke="#F5F3FF" stroke-opacity="0.28" stroke-width="5">
+    <path d="M520 620 Q640 500 780 560 Q920 440 1080 540 Q1240 460 1390 610"/>
+    <path d="M460 660 Q620 550 780 610 Q950 510 1120 600 Q1280 530 1460 660" stroke="#FBBF24" stroke-opacity="0.35"/>
+  </g>
+  <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="12" fill="#F5F3FF" fill-opacity="0.85">GEAR 5 — DRUMS OF LIBERATION</text>
+</svg>

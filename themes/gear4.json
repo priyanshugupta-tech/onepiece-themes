@@ -1,0 +1,25 @@
+{
+  "id": "gear4",
+  "name": "Luffy — Gear 4 (Boundman / Snakeman)",
+  "character": "Monkey D. Luffy",
+  "move": "Gear 4 / Armament Haki",
+  "quote": "Gomu Gomu no... King Kong Gun!",
+  "gtk_theme": "Yaru-red-dark",
+  "icon_theme": "Yaru-red",
+  "color_scheme": "prefer-dark",
+  "wallpaper_stem": "gear4",
+  "prompt_symbol": "☠",
+  "prompt_ansi": "38;5;196",
+  "terminal": {
+    "background": "#120D10",
+    "foreground": "#F3F4F6",
+    "cursor": "#EF4444",
+    "bold": "#FFFFFF",
+    "palette": [
+      "#1F161B", "#EF4444", "#22C55E", "#F97316",
+      "#60A5FA", "#F43F5E", "#38BDF8", "#D1D5DB",
+      "#4B5563", "#F87171", "#4ADE80", "#FB923C",
+      "#93C5FD", "#FB7185", "#7DD3FC", "#FFFFFF"
+    ]
+  }
+}

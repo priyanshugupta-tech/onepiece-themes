@@ -1,0 +1,25 @@
+{
+  "id": "thunder-tempo",
+  "name": "Nami & Zeus — Thunder Tempo",
+  "character": "Nami & Zeus",
+  "move": "Thunderbolt Tempo",
+  "quote": "Zeus! Thunderbolt Tempo!",
+  "gtk_theme": "Yaru-blue-dark",
+  "icon_theme": "Yaru-blue",
+  "color_scheme": "prefer-dark",
+  "wallpaper_stem": "thunder-tempo",
+  "prompt_symbol": "🌩",
+  "prompt_ansi": "38;5;39",
+  "terminal": {
+    "background": "#0B1320",
+    "foreground": "#F0F9FF",
+    "cursor": "#FDE047",
+    "bold": "#FFFFFF",
+    "palette": [
+      "#162238", "#F87171", "#34D399", "#FDE047",
+      "#38BDF8", "#A78BFA", "#22D3EE", "#E0F2FE",
+      "#475569", "#FCA5A5", "#6EE7B7", "#FEF08A",
+      "#7DD3FC", "#C4B5FD", "#67E8F9", "#FFFFFF"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "divine-departure",
+  "name": "Shanks & Roger — Divine Departure (Kamusari)",
+  "character": "Shanks & Gol D. Roger",
+  "move": "Divine Departure (Kamusari)",
+  "quote": "Kamusari!",
+  "gtk_theme": "Yaru-red-dark",
+  "icon_theme": "Yaru-red",
+  "color_scheme": "prefer-dark",
+  "wallpaper_stem": "divine-departure",
+  "prompt_symbol": "⚡",
+  "prompt_ansi": "38;5;203",
+  "terminal": {
+    "background": "#14090B",
+    "foreground": "#FEF2F2",
+    "cursor": "#F59E0B",
+    "bold": "#FFFFFF",
+    "palette": [
+      "#261014", "#DC2626", "#22C55E", "#F59E0B",
+      "#60A5FA", "#E11D48", "#2DD4BF", "#FECACA",
+      "#52525B", "#EF4444", "#4ADE80", "#FBBF24",
+      "#93C5FD", "#FB7185", "#5EEAD4", "#FFFFFF"
+    ]
+  }
+}

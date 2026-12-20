@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="ttbg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#163254"/>
+      <stop offset="55%" stop-color="#0B1526"/>
+      <stop offset="100%" stop-color="#050A14"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ttbg)"/>
+  <polyline points="990,220 910,450 1010,450 900,720" fill="none" stroke="#FDE047" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.88"/>
+  <polyline points="1005,220 925,450 1025,450 915,720" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.75"/>
+  <text x="960" y="920" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="42" letter-spacing="12" fill="#E0F2FE" fill-opacity="0.85">NAMI &amp; ZEUS — THUNDER TEMPO</text>
+</svg>
