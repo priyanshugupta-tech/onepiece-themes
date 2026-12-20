@@ -59,11 +59,16 @@ _onepiece_print_banner() {
         )
     fi
 
-    # Append YO! LUFFY title centered under the left-side banner
+    # Append bold YO! LUFFY block lettering centered under the left-side banner (52 cols)
     if [[ "$theme_id" == "luffy" ]]; then
         art_lines+=(
-            "$(printf '%64s' '')"
-            "$(printf '              \e[1;38;2;253;224;71mY O !\e[0m   \e[1;38;2;248;113;113mL U F F Y\e[0m   \e[38;2;192;132;252m☀\e[0m                        ')"
+            "$(printf '%52s' '')"
+            "     \e[38;2;253;224;71m██╗   ██╗ ██████╗ ██╗\e[0m  \e[38;2;248;113;113m _   _   _ ___ ___ _   _\e[0m "
+            "     \e[38;2;251;191;36m╚██╗ ██╔╝██╔═══██╗██║\e[0m  \e[38;2;251;146;60m| | | | | | __| __| | | |\e[0m"
+            "     \e[38;2;251;191;36m ╚████╔╝ ██║   ██║██║\e[0m  \e[38;2;251;191;36m| |_| |_| | _|| _| \\ V /\e[0m "
+            "     \e[38;2;245;158;11m  ╚██╔╝  ██║   ██║╚═╝\e[0m  \e[38;2;253;224;71m|___|\\___/|_| |_|   |_|\e[0m  "
+            "     \e[38;2;245;158;11m   ██║   ╚██████╔╝██╗\e[0m                           "
+            "     \e[38;2;245;158;11m   ╚═╝    ╚═════╝ ╚═╝\e[0m                           "
         )
     fi
 
@@ -93,9 +98,9 @@ _onepiece_print_banner() {
         total=${#right_lines[@]}
     fi
 
-    local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 120)}
+    local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 100)}
     local pad_art
-    pad_art=$(printf '%64s' '')
+    pad_art=$(printf '%52s' '')
 
     printf "\n"
     local i
@@ -105,13 +110,13 @@ _onepiece_print_banner() {
         else
             printf "  %s" "$pad_art"
         fi
-        if ((cols >= 112)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
-            printf "    %b" "${right_lines[$i]}"
+        if ((cols >= 88)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
+            printf "   %b" "${right_lines[$i]}"
         fi
         printf "\n"
     done
 
-    if ((cols < 112)); then
+    if ((cols < 88)); then
         printf "\n"
         for line in "${right_lines[@]}"; do
             [[ -n "$line" ]] && printf "  %b\n" "$line"
