@@ -1,6 +1,7 @@
-# One Piece Bash Prompt & Kitty/Terminal Fetch Banner
-# Source this file in ~/.bashrc:
-#   source "/home/priyanshu/.gemini/antigravity/scratch/one-piece-desktop/shell/onepiece-prompt.sh"
+# Only activate banner/fetch inside Kitty; leave regular Bash / GNOME Terminal untouched
+if [[ -z "${KITTY_WINDOW_ID:-}" ]] && [[ "${TERM:-}" != "xterm-kitty" ]]; then
+    return 0 2>/dev/null || exit 0
+fi
 
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     export PATH="$HOME/.local/bin:$PATH"
@@ -163,21 +164,6 @@ _onepiece_print_banner() {
     printf "\n"
     return 0
 }
-
-_onepiece_update_prompt() {
-    _onepiece_load_state
-    local symbol="${ONEPIECE_THEME_SYMBOL:-☀}"
-    local ansi="${ONEPIECE_THEME_ANSI:-38;5;221}"
-    local theme_id="${ONEPIECE_THEME_ID:-luffy}"
-    local git_info
-    git_info=$(_onepiece_git_branch)
-
-    PS1="\[\e[${ansi}m\][${symbol} ${theme_id}]\[\e[0m\] \[\e[1;37m\]\u@\h\[\e[0m\]:\[\e[38;5;81m\]\w\[\e[38;5;214m\]${git_info}\[\e[0m\]\n\$ "
-}
-
-if [[ "$PROMPT_COMMAND" != *"_onepiece_update_prompt"* ]]; then
-    PROMPT_COMMAND="_onepiece_update_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
-fi
 
 onepiece-fetch() {
     _onepiece_print_banner
