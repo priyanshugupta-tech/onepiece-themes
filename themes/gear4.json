@@ -1,25 +1,26 @@
 {
   "id": "gear4",
   "name": "Gear 4 Theme",
-  "character": "Monkey D. Luffy",
-  "move": "Gear 4 / Armament Haki",
-  "quote": "Gomu Gomu no... King Kong Gun!",
-  "gtk_theme": "Yaru-red-dark",
-  "icon_theme": "Yaru-red",
+  "character": "Monkey D. Luffy (Gear 4)",
+  "move": "King Kong Gun",
+  "bounty": "฿ 1,500,000,000-",
+  "quote": "As long as I live, there are infinite chances!",
+  "gtk_theme": "Yaru-magenta-dark",
+  "icon_theme": "Yaru-magenta",
   "color_scheme": "prefer-dark",
   "wallpaper_stem": "gear4",
-  "prompt_symbol": "☠",
-  "prompt_ansi": "38;5;196",
+  "prompt_symbol": "🌋",
+  "prompt_ansi": "38;2;244;63;94",
   "terminal": {
-    "background": "#120D10",
-    "foreground": "#F3F4F6",
-    "cursor": "#EF4444",
+    "background": "#12090D",
+    "foreground": "#FFF1F2",
+    "cursor": "#F43F5E",
     "bold": "#FFFFFF",
     "palette": [
-      "#1F161B", "#EF4444", "#22C55E", "#F97316",
-      "#60A5FA", "#F43F5E", "#38BDF8", "#D1D5DB",
-      "#4B5563", "#F87171", "#4ADE80", "#FB923C",
-      "#93C5FD", "#FB7185", "#7DD3FC", "#FFFFFF"
+      "#241219", "#F43F5E", "#22C55E", "#FB923C",
+      "#60A5FA", "#EC4899", "#38BDF8", "#FFE4E6",
+      "#52525B", "#FB7185", "#4ADE80", "#FDBA74",
+      "#93C5FD", "#F472B6", "#7DD3FC", "#FFFFFF"
     ]
   }
 }

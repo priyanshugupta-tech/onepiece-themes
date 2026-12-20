@@ -103,6 +103,7 @@ def apply_conky_widgets(theme: dict, dry_run: bool = False) -> bool:
             .replace("__THEME_NAME__", theme["name"])
             .replace("__THEME_SYMBOL__", theme["prompt_symbol"])
             .replace("__THEME_QUOTE__", theme["quote"])
+            .replace("__THEME_BOUNTY__", theme.get("bounty", "฿ 3,000,000,000-"))
         )
         (CONKY_OUT_DIR / out_name).write_text(text, encoding="utf-8")
 

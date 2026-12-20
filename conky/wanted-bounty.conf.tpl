@@ -32,7 +32,7 @@ conky.text = [[
 ${alignc}${color1}${font Ubuntu Mono:bold:size=11}☠  WANTED: DEAD OR ALIVE  ☠${font}${color}
 ${color3}${hr 1}${color}
 ${color3}Pirate:${color}   ${alignr}${color1}${font Ubuntu Mono:bold:size=10}__THEME_NAME__${font}${color}
-${color3}Bounty:${color}   ${alignr}${color2}${font Ubuntu Mono:bold:size=10}฿ 3,000,000,000-${font}${color}
+${color3}Bounty:${color}   ${alignr}${color2}${font Ubuntu Mono:bold:size=10}__THEME_BOUNTY__${font}${color}
 ${color3}Haki:${color}     ${alignr}Conqueror's (${cpu cpu0}% load)
 ${color3}Stamina:${color}  ${alignr}Meat Needed (${memperc}% full)
 ${color3}${hr 1}${color}
