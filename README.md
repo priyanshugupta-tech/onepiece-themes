@@ -1,73 +1,95 @@
-# One Piece Desktop Theme Suite (Ubuntu GNOME)
+# One Piece Desktop Theme Suite (Ubuntu GNOME + Kitty + Conky)
 
-A modular theme-switching repository for **Ubuntu 24.04 (GNOME / Wayland)** featuring 6 iconic One Piece combat styles:
+A complete, one-command **One Piece desktop customization suite** for **Ubuntu 24.04 (GNOME / Wayland & X11)**.  
+Switch your **2560×1440 wallpaper**, **GTK & icon accents**, **Kitty terminal palette & childhood sticker banner**, and **4 lightweight Conky desktop widgets** together with a single command.
 
-| Theme ID | Character & Technique | GTK Accent | Terminal Vibe |
-| :--- | :--- | :--- | :--- |
-| `luffy` | **Luffy Theme** (Sun God Nika) | `Yaru-purple-dark` | Cosmic indigo, dawn gold & lavender |
-| `gear4` | **Gear 4 Theme** (Armament Haki) | `Yaru-red-dark` | Obsidian black, crimson & steam gray |
-| `zoro` | **Zoro Theme** (King of Hell / Enma) | `Yaru-viridian-dark` | Abyssal green-black, emerald & violet |
-| `garp` | **Garp Theme** (Galaxy Impact) | `Yaru-purple-dark` | Deep space navy, shockwave magenta & gold |
-| `roger` | **Roger Theme** (Divine Departure / *Kamusari*) | `Yaru-red-dark` | Imperial crimson, Conqueror's scarlet & gold |
-| `nami` | **Nami Theme** (Zeus / Thunder Tempo) | `Yaru-blue-dark` | Stormy slate, lightning cyan & Zeus yellow |
+## Themes Included
 
----
-
-## How It Works
-
-1. **Theme Profiles (`themes/*.json`)** — Each JSON file defines the GTK theme, icon theme, color-scheme, terminal 16-color palette, prompt symbol, and wallpaper stem.
-2. **Theme Switcher CLI (`bin/onepiece-theme`)** — Uses `gsettings` to atomically update:
-   - Desktop wallpaper (`org.gnome.desktop.background`)
-   - GTK & Icon theme (`org.gnome.desktop.interface`)
-   - Default GNOME Terminal profile colors (`org.gnome.Terminal.Legacy.Profile`)
-   - Active shell state (`~/.config/onepiece-theme/current.sh`)
-3. **Shell Prompt & Fetch (`shell/onepiece-prompt.sh`)** — Adds a themed Bash prompt badge (`[☀ luffy]`), auto-prints your character terminal art (`shell/banners/<theme>.ans`) on shell startup, and provides `onepiece-fetch`.
-4. **Wallpapers (`wallpapers/`)** — Ships with crisp 1920×1080 SVG starter wallpapers. Drop your own `.jpg`, `.png`, or `.webp` with the same stem (e.g. `wallpapers/luffy.jpg`) and `onepiece-theme` will automatically prioritize it over the `.svg`.
+| Theme ID | Character & Vibe | GTK / Icon Accent | Shell Background | Bounty |
+| :--- | :--- | :--- | :--- | :--- |
+| `luffy` | **Luffy** — King of the Pirates | `Yaru-red-dark` / `Yaru-red` | `#241010` Crimson | `฿ 3,000,000,000-` |
+| `gear4` | **Luffy (Gear 4)** — Boundman | `Yaru-magenta-dark` / `Yaru-magenta` | `#240D1B` Volcanic Plum | `฿ 1,500,000,000-` |
+| `zoro` | **Roronoa Zoro** — King of Hell | `Yaru-viridian-dark` / `Yaru-viridian` | `#0D2418` Emerald | `฿ 1,111,000,000-` |
+| `garp` | **Monkey D. Garp** — Galaxy Impact | `Yaru-purple-dark` / `Yaru-purple` | `#15122E` Cosmic Indigo | `฿ 3,000,000,000-` |
+| `roger` | **Gol D. Roger** — Divine Departure | `Yaru-red-dark` / `Yaru-red` | `#260D12` Imperial Burgundy | `฿ 5,564,800,000-` |
+| `nami` | **Nami & Zeus** — Thunder Tempo | `Yaru-dark` / `Yaru` | `#261608` Tangerine Amber | `฿ 366,000,000-` |
 
 ---
 
-## Quickstart
+## Features
 
-```bash
-cd /home/priyanshu/.gemini/antigravity/scratch/one-piece-desktop
-chmod +x install.sh
-./install.sh
-```
+- **Unified Theme CLI (`onepiece-theme`)** — Atomically switches wallpaper, GTK/icon theme, GNOME Dock bottom layout, GNOME Terminal + Kitty colors, and Conky widgets.
+- **Kitty Terminal Fetch & Childhood Stickers (`onepiece-fetch`)** — Automatically renders a crisp, transparent die-cut childhood character sticker on shell startup alongside system specs, with 2×2 quadrant character-art fallback in GNOME Terminal.
+- **Dedicated Character Shells (`onepiece-shell <theme>`)** — Open a Kitty window permanently locked to any character's colors and banner.
+- **4 Low-Overhead Conky Widgets:**
+  - **Top-Left:** System monitor (Uptime, CPU, RAM, Swap, Disk, Top 4 Processes)
+  - **Middle-Left:** Funny **WANTED: DEAD OR ALIVE** bounty & rotating crew status card
+  - **Bottom-Left:** Personalized greeting, weekday, date & character quote
+  - **Top-Right:** Vertical clock, CPU/RAM/Disk bars, CPU temperature, non-blocking cached weather, and network speed
 
-Then try:
+---
+
+## Installation (Ubuntu 24.04)
+
+1. **Install dependencies:**
+   ```bash
+   sudo apt update && sudo apt install -y kitty conky-all curl python3-pil
+   ```
+
+2. **Clone & run the installer:**
+   ```bash
+   git clone https://github.com/<your-username>/one-piece-desktop.git
+   cd one-piece-desktop
+   chmod +x install.sh
+   ./install.sh
+   ```
+
+3. **(Optional) Set Kitty as your default terminal:**
+   ```bash
+   sudo update-alternatives --set x-terminal-emulator /usr/bin/kitty
+   ```
+
+---
+
+## Usage
 
 ```bash
 # List all 6 themes
 onepiece-theme list
 
-# Apply a specific theme
+# Switch themes
 onepiece-theme apply luffy
 onepiece-theme apply zoro
+onepiece-theme apply nami
+onepiece-theme apply garp
 onepiece-theme apply roger
+onepiece-theme apply gear4
 
-# Cycle to the next theme or pick randomly
+# Cycle or pick randomly
 onepiece-theme next
 onepiece-theme random
 
-# Enable automatic GNOME wallpaper slideshow across all 6 themes (every 5 min)
+# Enable dynamic GNOME wallpaper slideshow (5 min interval)
 onepiece-theme slideshow --duration 300
 
-# Show themed ASCII Straw Hat banner in terminal
-source ~/.bashrc
-onepiece-fetch
+# Open a dedicated Kitty window locked to a specific character
+onepiece-shell zoro
+```
+
+### Kitty Shortcuts
+- **New / Close Tab:** `Ctrl+Shift+T` / `Ctrl+Shift+W`
+- **Switch Tabs:** `Ctrl+Shift+Left` / `Ctrl+Shift+Right`
+- **Copy / Paste:** Highlight to auto-copy, `Ctrl+Shift+C`, `Ctrl+Shift+V` / `Ctrl+V`, or right-click
+- **Font Zoom:** `Ctrl++` / `Ctrl+-` / `Ctrl+0`
+
+### Keyboard Shortcut for Instant Theme Switching
+In **GNOME Settings → Keyboard → Custom Shortcuts**, bind `Super+Alt+O` to:
+```bash
+~/.local/bin/onepiece-theme next
 ```
 
 ---
 
-## Optional: Level Up Your GNOME Desktop
+## License
 
-To make the One Piece desktop look even cleaner on Ubuntu 24.04:
-
-1. **Install GNOME Extension Manager:**
-   ```bash
-   sudo apt update && sudo apt install -y gnome-shell-extension-manager gnome-tweaks
-   ```
-2. **Recommended Extensions** (install via Extension Manager):
-   - **Blur my Shell** — Adds translucent blur to the top bar, overview, and app grid so your Gear 5 / Galaxy Impact wallpaper shines through.
-   - **Just Perfection** — Trim top-bar clutter for a cleaner anime rice.
-   - **Shortcut Binding** — In **Settings → Keyboard → Custom Shortcuts**, bind `Super+Alt+O` to `~/.local/bin/onepiece-theme next` so you can switch Haki forms with a single keypress!
+MIT License — see [LICENSE](LICENSE).

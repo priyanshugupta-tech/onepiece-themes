@@ -86,6 +86,18 @@ def apply_gnome_desktop(theme: dict, dry_run: bool = False) -> Path | None:
     return wallpaper
 
 
+def detect_net_iface() -> str:
+    """Detect the primary network interface for Conky stats."""
+    res = run_cmd(["ip", "-o", "-4", "route", "show", "to", "default"])
+    if res.returncode == 0 and res.stdout.strip():
+        parts = res.stdout.strip().split()
+        if "dev" in parts:
+            idx = parts.index("dev")
+            if idx + 1 < len(parts):
+                return parts[idx + 1]
+    return "wlo1"
+
+
 def apply_conky_widgets(theme: dict, dry_run: bool = False) -> bool:
     """Render Conky widget configs with the active theme's accent and restart Conky."""
     if not CONKY_TPL_DIR.is_dir():
@@ -94,6 +106,7 @@ def apply_conky_widgets(theme: dict, dry_run: bool = False) -> bool:
         return True
 
     accent = theme["terminal"]["cursor"].lstrip("#")
+    net_iface = detect_net_iface()
     CONKY_OUT_DIR.mkdir(parents=True, exist_ok=True)
     for tpl_path in CONKY_TPL_DIR.glob("*.conf.tpl"):
         out_name = tpl_path.name.removesuffix(".tpl")
@@ -104,6 +117,8 @@ def apply_conky_widgets(theme: dict, dry_run: bool = False) -> bool:
             .replace("__THEME_SYMBOL__", theme["prompt_symbol"])
             .replace("__THEME_QUOTE__", theme["quote"])
             .replace("__THEME_BOUNTY__", theme.get("bounty", "฿ 3,000,000,000-"))
+            .replace("__REPO_ROOT__", str(REPO_ROOT))
+            .replace("__NET_IFACE__", net_iface)
         )
         (CONKY_OUT_DIR / out_name).write_text(text, encoding="utf-8")
 

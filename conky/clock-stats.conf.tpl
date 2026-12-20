@@ -38,8 +38,8 @@ ${color2}DISK${color} ${fs_used_perc /}% ${alignr}${color1}${fs_bar 6,110 /}${co
 ${color2}TEMP${color} ${alignr}${color1}${acpitemp}°C${color}
 ${color2}${hr 1}${color}
 ${color1}${font Ubuntu:bold:size=9.5}WEATHER${font}${color}
-${execi 300 /home/priyanshu/.gemini/antigravity/scratch/one-piece-desktop/scripts/weather-cache.sh}
+${execi 300 __REPO_ROOT__/scripts/weather-cache.sh}
 ${color2}${hr 1}${color}
 ${color1}${font Ubuntu:bold:size=9.5}NETWORK${font}${color}
-${color2}Down:${color} ${downspeed wlo1}${alignr}${color2}Up:${color} ${upspeed wlo1}
+${color2}Down:${color} ${downspeed __NET_IFACE__}${alignr}${color2}Up:${color} ${upspeed __NET_IFACE__}
 ]];
