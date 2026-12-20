@@ -12,9 +12,20 @@ if [[ ! -d "$CONKY_DIR" ]]; then
 fi
 
 export DISPLAY="${DISPLAY:-:0}"
+if [[ -z "${XAUTHORITY:-}" ]]; then
+    XAUTH_FILE=$(ls "/run/user/$(id -u)"/.mutter-Xwaylandauth.* 2>/dev/null | head -n1 || true)
+    if [[ -n "$XAUTH_FILE" ]]; then
+        export XAUTHORITY="$XAUTH_FILE"
+    elif [[ -f "$HOME/.Xauthority" ]]; then
+        export XAUTHORITY="$HOME/.Xauthority"
+    fi
+fi
+
 pkill -x conky >/dev/null 2>&1 || true
 sleep 0.4
 
-conky -d -c "$CONKY_DIR/sysinfo.conf" >/dev/null 2>&1
-conky -d -c "$CONKY_DIR/greeting.conf" >/dev/null 2>&1
-conky -d -c "$CONKY_DIR/clock-stats.conf" >/dev/null 2>&1
+for cfg in sysinfo.conf greeting.conf clock-stats.conf; do
+    if [[ -f "$CONKY_DIR/$cfg" ]]; then
+        nohup conky -d -c "$CONKY_DIR/$cfg" >/dev/null 2>&1 </dev/null &
+    fi
+done
