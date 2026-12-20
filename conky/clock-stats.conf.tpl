@@ -1,4 +1,4 @@
--- Top-Right Vertical Clock, System Rings & Weather Widget
+-- Top-Right Vertical Clock, System Bars, CPU Temp & Weather Widget (low-CPU)
 conky.config = {
     alignment = 'top_right',
     gap_x = 24,
@@ -6,7 +6,7 @@ conky.config = {
     minimum_width = 230,
     maximum_width = 230,
     background = false,
-    update_interval = 1.0,
+    update_interval = 15.0,
     own_window = true,
     own_window_type = 'normal',
     own_window_transparent = false,
@@ -30,14 +30,15 @@ conky.config = {
 conky.text = [[
 ${alignc}${font Ubuntu:bold:size=52}${time %H}${font}
 ${alignc}${voffset -14}${font Ubuntu:bold:size=52}${time %M}${font}
-${alignc}${color1}${font Ubuntu:bold:size=11}${time %S} SECONDS${font}${color}
+${alignc}${color1}${font Ubuntu:bold:size=10}${time %p  •  %a}${font}${color}
 ${color2}${hr 1}${color}
 ${color2}CPU${color}  ${cpu cpu0}% ${alignr}${color1}${cpubar cpu0 6,110}${color}
 ${color2}RAM${color}  ${memperc}% ${alignr}${color1}${membar 6,110}${color}
 ${color2}DISK${color} ${fs_used_perc /}% ${alignr}${color1}${fs_bar 6,110 /}${color}
+${color2}TEMP${color} ${alignr}${color1}${acpitemp}°C${color}
 ${color2}${hr 1}${color}
 ${color1}${font Ubuntu:bold:size=9.5}WEATHER${font}${color}
-${execi 1800 curl -s "wttr.in/?format=%l:+%c+%t\nWind:+%w+%h" 2>/dev/null || echo "Offline"}
+${execi 1800 curl -s --max-time 4 "wttr.in/?format=%t+(%C)\nHumidity:+%h" 2>/dev/null || echo "Offline"}
 ${color2}${hr 1}${color}
 ${color1}${font Ubuntu:bold:size=9.5}NETWORK${font}${color}
 ${color2}Down:${color} ${downspeed wlo1}${alignr}${color2}Up:${color} ${upspeed wlo1}

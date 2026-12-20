@@ -6,7 +6,7 @@ conky.config = {
     minimum_width = 290,
     maximum_width = 290,
     background = false,
-    update_interval = 4.0,
+    update_interval = 10.0,
     own_window = true,
     own_window_type = 'normal',
     own_window_transparent = false,
@@ -36,5 +36,5 @@ ${color3}Bounty:${color}   ${alignr}${color2}${font Ubuntu Mono:bold:size=10}฿
 ${color3}Haki:${color}     ${alignr}Conqueror's (${cpu cpu0}% load)
 ${color3}Stamina:${color}  ${alignr}Meat Needed (${memperc}% full)
 ${color3}${hr 1}${color}
-${color2}${execi 15 shuf -n 1 -e "Status: Lost on the Thousand Sunny" "Status: Eating all the meat in the fridge" "Status: Challenging a Yonko right now" "Status: Sleeping mid-battle..." "Status: Zoro got lost in /dev/null" "Status: Nami raised the RAM tax 200%"}${color}
+${color2}${execi 60 shuf -n 1 -e "Status: Lost on the Thousand Sunny" "Status: Eating all the meat in the fridge" "Status: Challenging a Yonko right now" "Status: Sleeping mid-battle..." "Status: Zoro got lost in /dev/null" "Status: Nami raised the RAM tax 200%"}${color}
 ]];
