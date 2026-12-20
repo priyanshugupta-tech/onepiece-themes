@@ -45,7 +45,7 @@ def find_outer_bg_mask(
 
 def image_to_binary_lines(
     image_path: Path,
-    width: int = 68,
+    width: int = 84,
     crop_top: float = 0.49,
     transparent_bg: bool = True,
     bg_threshold: float = 36.0,
@@ -58,8 +58,9 @@ def image_to_binary_lines(
         im = im.crop((0, int(h * crop_top), w, h))
         w, h = im.size
 
+    im = ImageEnhance.Sharpness(im).enhance(1.35)
     im = ImageEnhance.Color(im).enhance(1.25)
-    im = ImageEnhance.Contrast(im).enhance(1.12)
+    im = ImageEnhance.Contrast(im).enhance(1.14)
 
     new_h = max(4, int((h / w) * width * 0.48))
     im = im.resize((width, new_h), Image.Resampling.LANCZOS)
@@ -93,7 +94,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Convert an image to detailed TrueColor 0/1 binary art.")
     parser.add_argument("image", type=Path, help="Input image path")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output .ans file path")
-    parser.add_argument("-w", "--width", type=int, default=68, help="Character width (default: 68)")
+    parser.add_argument("-w", "--width", type=int, default=84, help="Character width (default: 84)")
     parser.add_argument("--crop-top", type=float, default=0.49, help="Fraction of top to crop")
     args = parser.parse_args()
 
