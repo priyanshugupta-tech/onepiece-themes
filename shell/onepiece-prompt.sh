@@ -38,7 +38,7 @@ _onepiece_print_banner() {
     kernel=$(uname -r)
     shell_ver="bash ${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}"
     de_name="${XDG_CURRENT_DESKTOP:-GNOME} (${XDG_SESSION_TYPE:-wayland})"
-    cpu_name=$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2 | xargs)
+    cpu_name=$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2 | sed -E 's/13th Gen //; s/\(R\)//g; s/\(TM\)//g' | xargs)
     ram_info=$(free -m 2>/dev/null | awk '/Mem:/ {printf "%.2f GiB / %.2f GiB (%.0f%%)", $3/1024, $2/1024, $3/$2*100}')
     disk_info=$(df -BG / 2>/dev/null | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')
     uptime_str=$(uptime -p 2>/dev/null | sed 's/^up //')
@@ -59,24 +59,18 @@ _onepiece_print_banner() {
         )
     fi
 
-    # Append bold YO! LUFFY block lettering centered under the left-side banner (52 cols)
+    # Append uniform bold YO! LUFFY block lettering centered under the 38-col left-side banner
     if [[ "$theme_id" == "luffy" ]]; then
         art_lines+=(
-            "$(printf '%52s' '')"
-            "     \e[38;2;253;224;71m██╗   ██╗ ██████╗ ██╗\e[0m  \e[38;2;248;113;113m _   _   _ ___ ___ _   _\e[0m "
-            "     \e[38;2;251;191;36m╚██╗ ██╔╝██╔═══██╗██║\e[0m  \e[38;2;251;146;60m| | | | | | __| __| | | |\e[0m"
-            "     \e[38;2;251;191;36m ╚████╔╝ ██║   ██║██║\e[0m  \e[38;2;251;191;36m| |_| |_| | _|| _| \\ V /\e[0m "
-            "     \e[38;2;245;158;11m  ╚██╔╝  ██║   ██║╚═╝\e[0m  \e[38;2;253;224;71m|___|\\___/|_| |_|   |_|\e[0m  "
-            "     \e[38;2;245;158;11m   ██║   ╚██████╔╝██╗\e[0m                           "
-            "     \e[38;2;245;158;11m   ╚═╝    ╚═════╝ ╚═╝\e[0m                           "
+            "$(printf '%38s' '')"
+            "    \e[1;38;2;253;224;71m▀▄▀ █▀█ █\e[0m   \e[1;38;2;248;113;113m█   █ █ █▀ █▀ ▀▄▀\e[0m     "
+            "     \e[1;38;2;251;191;36m█  █▄█ ▄\e[0m   \e[1;38;2;251;191;36m█▄▄ █▄█ █▀ █▀  █\e[0m      "
         )
     fi
 
     local -a right_lines=(
-        ""
-        ""
         "\e[1;38;2;74;222;128m${host_str}\e[0m"
-        "\e[38;5;240m──────────────────────────────────────────\e[0m"
+        "\e[38;5;240m───────────────────────────────────\e[0m"
         "\e[1;38;2;253;224;71mOS\e[0m       \e[38;2;226;232;240m${os_name:-Ubuntu}\e[0m"
         "\e[1;38;2;253;224;71mKernel\e[0m   \e[38;2;226;232;240m${kernel}\e[0m"
         "\e[1;38;2;253;224;71mShell\e[0m    \e[38;2;226;232;240m${shell_ver}\e[0m"
@@ -98,9 +92,9 @@ _onepiece_print_banner() {
         total=${#right_lines[@]}
     fi
 
-    local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 100)}
+    local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 80)}
     local pad_art
-    pad_art=$(printf '%52s' '')
+    pad_art=$(printf '%38s' '')
 
     printf "\n"
     local i
@@ -110,13 +104,13 @@ _onepiece_print_banner() {
         else
             printf "  %s" "$pad_art"
         fi
-        if ((cols >= 88)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
+        if ((cols >= 74)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
             printf "   %b" "${right_lines[$i]}"
         fi
         printf "\n"
     done
 
-    if ((cols < 88)); then
+    if ((cols < 74)); then
         printf "\n"
         for line in "${right_lines[@]}"; do
             [[ -n "$line" ]] && printf "  %b\n" "$line"
