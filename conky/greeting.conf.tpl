@@ -1,10 +1,10 @@
 -- Bottom-Left Greeting & Date Widget
 conky.config = {
     alignment = 'bottom_left',
-    gap_x = 28,
-    gap_y = 76,
-    minimum_width = 420,
-    maximum_width = 520,
+    gap_x = 32,
+    gap_y = 78,
+    minimum_width = 540,
+    maximum_width = 760,
     background = false,
     update_interval = 30.0,
     own_window = true,
@@ -21,12 +21,12 @@ conky.config = {
     color1 = '__ACCENT__',
     color2 = 'CBD5E1',
     use_xft = true,
-    font = 'Ubuntu:size=11',
+    font = 'Ubuntu:size=13',
 };
 
 conky.text = [[
-${color2}Hi ${user_names}, today is${color}
-${color1}${font Ubuntu:bold:size=34}${time %A}${font}${color}
-${font Ubuntu:size=12}${time %d %B %Y}${font}
-${color2}${font Ubuntu:italic:size=9.5}"__THEME_QUOTE__"${font}${color}
+${color2}${font Ubuntu:size=13}Hi ${user_names}, today is${font}${color}
+${voffset 4}${color1}${font Ubuntu:bold:size=42}${time %A}${font}${color}
+${voffset 6}${font Ubuntu:size=15}${time %d %B %Y}${font}
+${voffset 8}${color2}${font Ubuntu:italic:size=11.5}"__THEME_QUOTE__"${font}${color}
 ]];
