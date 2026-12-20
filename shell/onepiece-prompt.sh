@@ -59,16 +59,19 @@ _onepiece_print_banner() {
         )
     fi
 
-    # Append uniform bold YO! LUFFY block lettering centered under the 38-col left-side banner
+    # Append uniform bold YO! LUFFY block lettering centered under the 60-col left-side banner
     if [[ "$theme_id" == "luffy" ]]; then
         art_lines+=(
-            "$(printf '%38s' '')"
-            "    \e[1;38;2;253;224;71m▀▄▀ █▀█ █\e[0m   \e[1;38;2;248;113;113m█   █ █ █▀ █▀ ▀▄▀\e[0m     "
-            "     \e[1;38;2;251;191;36m█  █▄█ ▄\e[0m   \e[1;38;2;251;191;36m█▄▄ █▄█ █▀ █▀  █\e[0m      "
+            "$(printf '%60s' '')"
+            "               \e[1;38;2;253;224;71m▀▄▀ █▀█ █\e[0m   \e[1;38;2;248;113;113m█   █ █ █▀ █▀ ▀▄▀\e[0m"
+            "                \e[1;38;2;251;191;36m█  █▄█ ▄\e[0m   \e[1;38;2;251;191;36m█▄▄ █▄█ █▀ █▀  █\e[0m"
         )
     fi
 
     local -a right_lines=(
+        ""
+        ""
+        ""
         "\e[1;38;2;74;222;128m${host_str}\e[0m"
         "\e[38;5;240m───────────────────────────────────\e[0m"
         "\e[1;38;2;253;224;71mOS\e[0m       \e[38;2;226;232;240m${os_name:-Ubuntu}\e[0m"
@@ -92,25 +95,29 @@ _onepiece_print_banner() {
         total=${#right_lines[@]}
     fi
 
-    local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 80)}
-    local pad_art
-    pad_art=$(printf '%38s' '')
+    local cols
+    cols=$(tput cols 2>/dev/null || echo "${COLUMNS:-110}")
+    if [[ -n "${COLUMNS:-}" ]] && ((COLUMNS > 0)); then
+        cols=$COLUMNS
+    fi
+    local right_col=$((cols - 38))
+    if ((right_col < 66)); then
+        right_col=66
+    fi
 
     printf "\n"
     local i
     for ((i = 0; i < total; i++)); do
         if ((i < ${#art_lines[@]})); then
             printf "  %b" "${art_lines[$i]}"
-        else
-            printf "  %s" "$pad_art"
         fi
-        if ((cols >= 74)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
-            printf "   %b" "${right_lines[$i]}"
+        if ((cols >= 98)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
+            printf "\e[%dG%b" "$right_col" "${right_lines[$i]}"
         fi
         printf "\n"
     done
 
-    if ((cols < 74)); then
+    if ((cols < 98)); then
         printf "\n"
         for line in "${right_lines[@]}"; do
             [[ -n "$line" ]] && printf "  %b\n" "$line"
