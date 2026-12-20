@@ -57,6 +57,9 @@ _onepiece_print_banner() {
         right_col=56
     fi
 
+    local -a quote_lines=()
+    mapfile -t quote_lines < <(printf '%s' "\"${theme_quote}\"" | fold -s -w 32)
+
     local -a right_lines=(
         ""
         "\e[1;38;2;74;222;128m${host_str}\e[0m"
@@ -67,7 +70,13 @@ _onepiece_print_banner() {
         "\e[1;38;2;253;224;71mTerminal\e[0m  \e[38;2;226;232;240m${term_name}\e[0m"
         "\e[1;38;2;253;224;71mDE\e[0m        \e[38;2;226;232;240m${de_name}\e[0m"
         "\e[1;${ansi}mTheme\e[0m     \e[38;2;245;243;255m${theme_name}\e[0m"
-        "\e[1;${ansi}mQuote\e[0m     \e[38;2;192;132;252m\"${theme_quote}\"\e[0m"
+        "\e[1;${ansi}mQuote\e[0m     \e[38;2;192;132;252m${quote_lines[0]}\e[0m"
+    )
+    local q_idx
+    for ((q_idx = 1; q_idx < ${#quote_lines[@]}; q_idx++)); do
+        right_lines+=("          \e[38;2;192;132;252m${quote_lines[$q_idx]}\e[0m")
+    done
+    right_lines+=(
         ""
         "\e[1;38;2;56;189;248mCPU\e[0m       \e[38;2;226;232;240m${cpu_name:-Unknown}\e[0m"
         "\e[1;38;2;56;189;248mRAM\e[0m       \e[38;2;226;232;240m${ram_info:-N/A}\e[0m"
