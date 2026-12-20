@@ -11,8 +11,9 @@ if [[ ! -d "$CONKY_DIR" ]]; then
     exit 0
 fi
 
+export DISPLAY="${DISPLAY:-:0}"
 pkill -x conky >/dev/null 2>&1 || true
-sleep 0.3
+sleep 0.4
 
 conky -d -c "$CONKY_DIR/sysinfo.conf" >/dev/null 2>&1
 conky -d -c "$CONKY_DIR/greeting.conf" >/dev/null 2>&1
