@@ -53,9 +53,9 @@ _onepiece_print_banner() {
     if [[ -n "${COLUMNS:-}" ]] && ((COLUMNS > 0)); then
         cols=$COLUMNS
     fi
-    local right_col=$((cols - 40))
-    if ((right_col < 56)); then
-        right_col=56
+    local right_col=54
+    if ((cols >= 110)); then
+        right_col=58
     fi
 
     local -a quote_lines=()
