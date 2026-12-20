@@ -20,7 +20,7 @@ _onepiece_git_branch() {
 
 _onepiece_load_state() {
     local state_file="$HOME/.config/onepiece-theme/current.sh"
-    if [[ -f "$state_file" ]]; then
+    if [[ -z "${ONEPIECE_THEME_LOCKED:-}" ]] && [[ -f "$state_file" ]]; then
         # shellcheck disable=SC1090
         source "$state_file"
     fi
@@ -209,7 +209,7 @@ onepiece-shell() {
         echo "Unknown theme: $tid"
         return 1
     fi
-    nohup kitty -o "include $theme_conf" -e bash -ic "export ONEPIECE_THEME_ID=$tid; _onepiece_print_banner; exec bash" >/dev/null 2>&1 &
+    nohup kitty -o "include $theme_conf" -e bash -ic "export ONEPIECE_THEME_LOCKED=1 ONEPIECE_THEME_ID=$tid; _onepiece_print_banner; exec bash" >/dev/null 2>&1 &
 }
 
 clear() {
