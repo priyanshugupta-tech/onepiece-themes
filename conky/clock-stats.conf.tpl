@@ -38,7 +38,7 @@ ${color2}DISK${color} ${fs_used_perc /}% ${alignr}${color1}${fs_bar 6,110 /}${co
 ${color2}TEMP${color} ${alignr}${color1}${acpitemp}°C${color}
 ${color2}${hr 1}${color}
 ${color1}${font Ubuntu:bold:size=9.5}WEATHER${font}${color}
-${execi 1800 curl -s --max-time 4 "wttr.in/?format=%t+(%C)\nHumidity:+%h" 2>/dev/null || echo "Offline"}
+${execi 300 /home/priyanshu/.gemini/antigravity/scratch/one-piece-desktop/scripts/weather-cache.sh}
 ${color2}${hr 1}${color}
 ${color1}${font Ubuntu:bold:size=9.5}NETWORK${font}${color}
 ${color2}Down:${color} ${downspeed wlo1}${alignr}${color2}Up:${color} ${upspeed wlo1}

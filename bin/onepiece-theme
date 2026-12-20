@@ -156,6 +156,8 @@ def apply_kitty_colors(theme: dict, dry_run: bool = False) -> bool:
     KITTY_COLORS.parent.mkdir(parents=True, exist_ok=True)
     KITTY_COLORS.write_text("\n".join(lines) + "\n", encoding="utf-8")
     run_cmd(["kitty", "@", "set-colors", "--all", "--configured", str(KITTY_COLORS)])
+    for sock in Path("/tmp").glob("kitty-onepiece*"):
+        run_cmd(["kitty", "@", "--to", f"unix:{sock}", "set-colors", "--all", "--configured", str(KITTY_COLORS)])
     return True
 
 
