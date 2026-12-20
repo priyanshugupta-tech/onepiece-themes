@@ -42,6 +42,8 @@ _onepiece_print_banner() {
         right_lines=(
             ""
             ""
+            ""
+            ""
             "\e[38;2;253;224;71m██╗   ██╗ ██████╗ ██╗\e[0m"
             "\e[38;2;253;224;71m╚██╗ ██╔╝██╔═══██╗██║\e[0m"
             "\e[38;2;251;191;36m ╚████╔╝ ██║   ██║██║\e[0m"
@@ -83,12 +85,12 @@ _onepiece_print_banner() {
         local i
         for ((i = 0; i < total; i++)); do
             printf "  %s" "${art_lines[$i]}"
-            if ((cols >= 104)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
+            if ((cols >= 116)) && ((i < ${#right_lines[@]})) && [[ -n "${right_lines[$i]}" ]]; then
                 printf "    %b" "${right_lines[$i]}"
             fi
             printf "\n"
         done
-        if ((cols < 104)); then
+        if ((cols < 116)); then
             printf "\n"
             for line in "${right_lines[@]}"; do
                 [[ -n "$line" ]] && printf "  %b\n" "$line"
