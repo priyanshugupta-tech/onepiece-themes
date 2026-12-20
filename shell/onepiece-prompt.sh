@@ -198,6 +198,20 @@ onepiece-fetch() {
     _onepiece_print_banner
 }
 
+onepiece-shell() {
+    local tid="${1:-}"
+    if [[ -z "$tid" ]]; then
+        echo "Usage: onepiece-shell <luffy|zoro|nami|garp|roger|gear4>"
+        return 1
+    fi
+    local theme_conf="$_ONEPIECE_REPO_ROOT/shell/kitty-themes/${tid}.conf"
+    if [[ ! -f "$theme_conf" ]]; then
+        echo "Unknown theme: $tid"
+        return 1
+    fi
+    nohup kitty -o "include $theme_conf" -e bash -ic "export ONEPIECE_THEME_ID=$tid; _onepiece_print_banner; exec bash" >/dev/null 2>&1 &
+}
+
 clear() {
     kitty +kitten icat --clear >/dev/tty 2>/dev/null || true
     command clear "$@"
