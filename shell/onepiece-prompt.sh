@@ -165,6 +165,18 @@ _onepiece_print_banner() {
     return 0
 }
 
+_onepiece_set_title() {
+    _onepiece_load_state
+    local symbol="${ONEPIECE_THEME_SYMBOL:-☀}"
+    local name="${ONEPIECE_THEME_NAME:-Luffy Theme}"
+    local cwd="${PWD/#$HOME/\~}"
+    printf '\e]0;%s %s — %s\a' "$symbol" "$name" "$cwd"
+}
+
+if [[ "${PROMPT_COMMAND:-}" != *"_onepiece_set_title"* ]]; then
+    PROMPT_COMMAND="_onepiece_set_title${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+fi
+
 onepiece-fetch() {
     _onepiece_print_banner
 }
