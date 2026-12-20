@@ -38,8 +38,8 @@ Switch your **2560×1440 wallpaper**, **GTK & icon accents**, **Kitty terminal p
 
 2. **Clone & run the installer:**
    ```bash
-   git clone https://github.com/<your-username>/one-piece-desktop.git
-   cd one-piece-desktop
+   git clone https://github.com/priyanshugupta-tech/onepiece-themes.git
+   cd onepiece-themes
    chmod +x install.sh
    ./install.sh
    ```
